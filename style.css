@@ -1,0 +1,329 @@
+/* -------------------- CÀI ĐẶT CHUNG - PHONG CÁCH HIỆN ĐẠI -------------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fcfcfc;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* -------------------- BANNER ĐỘNG (HEADER) - V2 -------------------- */
+header {
+    background: linear-gradient(135deg, #a0522d 0%, #ffc04c 100%); /* Vàng đồng ấm áp */
+    color: #fff;
+    position: relative;
+    overflow: hidden; 
+    height: 250px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.banner-container-v2 {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-v2 {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    /* Hiệu ứng thở nhẹ nhàng cho logo */
+    animation: pulseLogo 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLogo {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+.slogan-v2 {
+    font-size: 2.2em;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    color: white; 
+    /* Hiệu ứng chữ chạy ngang và lặp lại */
+    overflow: hidden; 
+    white-space: nowrap;
+    animation: typeSlogan 8s steps(50, end) infinite;
+    border-right: 2px solid white; /* Hiệu ứng con trỏ */
+    width: 0; /* Bắt đầu với width 0 */
+}
+
+@keyframes typeSlogan {
+    0% { width: 0 }
+    50% { width: 100% } /* Nhập chữ */
+    100% { width: 100% }
+}
+
+/* Hiệu ứng dải lấp lánh nhẹ */
+.sparkle-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: translateX(-100%);
+    animation: sparkleFlow 6s linear infinite;
+}
+
+@keyframes sparkleFlow {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+
+/* -------------------- MAIN CONTENT (SẢN PHẨM) - V2 -------------------- */
+.section-title {
+    text-align: center;
+    color: #a0522d; /* Màu nâu đất hiện đại */
+    margin: 50px 0 40px;
+    font-size: 2.5em;
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    padding: 0;
+    width: 300px;
+    text-align: left;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* Hiệu ứng hover cho thẻ sản phẩm */
+.product-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(160, 82, 45, 0.2); /* Đổ bóng vàng đồng */
+    border-color: #ffc04c;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 0;
+    border-bottom: 1px solid #eee;
+    transition: transform 0.4s ease;
+}
+
+/* Hiệu ứng phóng to nhẹ ảnh khi rê chuột */
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.product-card h3 {
+    color: #a0522d;
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.product-card .description {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.product-card .price {
+    font-size: 1.6em;
+    color: #cc5500;
+    margin: 10px 0 20px;
+    font-weight: 700;
+}
+
+.product-card .old-price {
+    font-size: 0.7em;
+    color: #aaa;
+    text-decoration: line-through;
+    margin-right: 10px;
+    font-weight: 400;
+}
+
+.promo-tag {
+    display: inline-block;
+    background-color: #ffc04c;
+    color: #333;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.75em;
+    margin-bottom: 15px;
+}
+
+.btn-buy {
+    display: block;
+    background-color: #a0522d; /* Nâu đất */
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Hiệu ứng hover cho nút */
+.btn-buy:hover {
+    background-color: #cc5500; /* Cam cháy */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(204, 85, 0, 0.3);
+}
+
+/* -------------------- FOOTER - V2 -------------------- */
+footer {
+    background-color: #333;
+    color: #ccc;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 0.85em;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.contact-info, .social-links {
+    text-align: left;
+    min-width: 250px;
+}
+
+.contact-info strong {
+    color: #ffc04c;
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.contact-info span {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 0.9em;
+}
+
+.contact-info i {
+    color: #ffc04c;
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.social-links a {
+    color: #ccc;
+    font-size: 1.8em;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #ffc04c;
+}
+
+
+/* -------------------- TRANG XÁC NHẬN MUA HÀNG - V2 -------------------- */
+.confirmation-page {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    border: 3px solid #ffc04c;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 100px auto;
+}
+
+.confirmation-page h2 {
+    color: #008000;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.confirmation-page p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.confirmation-page .btn-home {
+    display: inline-block;
+    background-color: #a0522d;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.confirmation-page .btn-home:hover {
+    background-color: #cc5500;
+}
+
+/* Responsive cơ bản */
+@media (max-width: 768px) {
+    .product-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .product-card {
+        width: 90%;
+    }
+    .slogan-v2 {
+        font-size: 1.5em;
+    }
+    footer .container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .contact-info, .social-links {
+        text-align: center;
+    }
+}
